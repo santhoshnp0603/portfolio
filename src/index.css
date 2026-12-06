@@ -1,34 +1,53 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+@theme {
+  --color-electric-blue: #0145F2;
+  --color-electric-blue-dark: #0136C0;
+  --color-canvas-cloud: #EDF1F5;
+  --color-surface-white: #FFFFFF;
+  --color-surface-subtle: #E3E9F0;
+  --color-ink-charcoal: #171B24;
+  --color-ink-slate: #64748B;
+  --color-border-cloud: #D5DDE8;
+}
+
 @layer base {
   :root {
-    --bg-dark: #101010;
-    --bg-card: #151515;
-    --bg-elevated: #1a1a1a;
-    --text-primary: #F5F3EF;
-    --text-secondary: #8E8E93;
-    --accent-lime: #C5FF45;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(197, 255, 69, 0.3);
+    --color-primary: #0145F2;
+    --color-primary-hover: #0136C0;
+    --color-primary-soft: rgba(1, 69, 242, 0.08);
+    --bg-canvas: #EDF1F5;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F7F9FC;
+    --bg-subtle: #E3E9F0;
+    --text-primary: #171B24;
+    --text-secondary: #64748B;
+    --border-subtle: #D5DDE8;
+    --border-hover: #0145F2;
   }
 
   html {
     font-family: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #101010;
-    color: #F5F3EF;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
   body {
-    background-color: #101010;
-    color: #F5F3EF;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     overflow-x: hidden;
   }
 }
 
 /* Custom Typography & Utility Classes */
 .font-display {
-  font-family: 'Syne', 'Geist', sans-serif;
+  font-family: 'Barlow Condensed', 'Syne', 'Geist', sans-serif;
+}
+
+.font-condensed {
+  font-family: 'Barlow Condensed', 'Bebas Neue', sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-sans-main {
@@ -39,17 +58,17 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Noise overlay for tactile editorial feel */
+/* Subtle paper grain overlay for clean editorial feel */
 .bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.018'/%3E%3C/svg%3E");
 }
 
-/* Subtle grid line overlay */
+/* Subtle architectural grid overlay */
 .bg-grid-pattern {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(1, 69, 242, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 69, 242, 0.045) 1px, transparent 1px);
 }
 
 /* Custom Scrollbar */
@@ -57,17 +76,36 @@
   width: 6px;
 }
 
+/* Global Site Container: 80px left & right padding on tablet/desktop across all pages */
+.site-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    padding-inline: 80px;
+  }
+}
+
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: #EDF1F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #B8C4D4;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C5FF45;
+  background: #0145F2;
 }
 
 /* Kinetic marquee text animation */
@@ -86,7 +124,7 @@
   animation-play-state: paused;
 }
 
-/* Multi-row rolling marquee animations (Studio Aton style) */
+/* Multi-row rolling marquee animations */
 @keyframes marquee-roll-left {
   0% {
     transform: translate3d(0, 0, 0);

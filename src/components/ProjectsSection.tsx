@@ -21,16 +21,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = () => {
   return (
     <section
       id="projects"
-      className="relative py-24 lg:py-36 bg-[#08090B] bg-noise bg-grid-pattern text-[#F5F3EF] border-t border-white/10"
+      className="relative py-24 lg:py-36 bg-[#EDF1F5] bg-noise bg-grid-pattern text-[#171B24] border-t border-[#D5DDE8]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Header */}
         <div className="mb-14 sm:mb-18">
-          <div className="flex items-center gap-3 font-mono-code text-xs text-[#8E8E93] mb-3">
-            <span className="text-[#C5FF45]">03 //</span>
+          <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B] mb-3">
+            <span className="text-[#0145F2] font-bold">03 //</span>
             <span>FEATURED SHOWCASE</span>
           </div>
-          <h2 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-[#F5F3EF]">
+          <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] uppercase">
             SELECTED WORKS
           </h2>
         </div>
@@ -45,21 +45,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = () => {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
               onClick={() => handleProjectClick(project)}
+              data-cursor-project="VIEW CASE"
               className="group cursor-pointer flex flex-col"
             >
-              {/* Large Portrait-Oriented Project Thumbnail */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#111316] border border-white/10 transition-all duration-500 group-hover:border-white/30 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+              {/* Large Portrait-Oriented Project Thumbnail — preserves original project UI colors */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-white border border-[#D5DDE8] transition-all duration-500 group-hover:border-[#0145F2] group-hover:shadow-[0_18px_40px_rgba(1,69,242,0.12)]">
                 <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-105">
                   <ProjectMockup type={project.mockupType} accentColor={project.accentColor} />
                 </div>
-
-                {/* Subtle Hover Gradient Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
               </div>
 
               {/* Only Project Name Directly Below Image */}
               <div className="mt-5">
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F5F3EF] group-hover:text-[#C5FF45] transition-colors duration-300 tracking-tight leading-snug">
+                <h3 className="font-condensed font-bold text-2xl sm:text-3xl text-[#171B24] group-hover:text-[#0145F2] transition-colors duration-300 tracking-tight leading-snug uppercase">
                   {project.title}
                 </h3>
               </div>

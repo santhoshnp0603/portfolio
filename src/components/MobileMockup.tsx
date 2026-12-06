@@ -30,7 +30,7 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
           onClick();
         }
       }}
-      className="group relative h-[390px] sm:h-[445px] lg:h-[490px] aspect-[9/19] rounded-[36px] sm:rounded-[42px] bg-[#171717] border-[3px] border-white/15 p-2.5 sm:p-3 shadow-[0_30px_100px_rgba(0,0,0,0.9)] flex flex-col justify-between overflow-hidden cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
+      className="group relative h-[390px] sm:h-[445px] lg:h-[490px] aspect-[9/19] rounded-[36px] sm:rounded-[42px] bg-[#171B24] border-[3px] border-[#D5DDE8] p-2.5 sm:p-3 shadow-[0_24px_70px_rgba(23,27,36,0.22)] flex flex-col justify-between overflow-hidden cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
     >
       {/* Inner Phone Screen Container */}
       <div className="relative w-full h-full rounded-[26px] sm:rounded-[30px] bg-[#0A0A0A] border border-white/10 overflow-hidden flex flex-col justify-between">
@@ -38,7 +38,7 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
         <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[10px] font-mono-code text-[#F5F5F5] shrink-0 z-10 bg-[#0A0A0A]/90">
           <span className="font-bold tracking-tight">9:41</span>
           <div className="w-16 sm:w-20 h-4 rounded-full bg-black border border-white/10 flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5FF45]/70" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0145F2]" />
           </div>
           <div className="flex items-center gap-1 text-[#999999]">
             <Signal className="w-2.5 h-2.5" />
@@ -47,7 +47,7 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
           </div>
         </div>
 
-        {/* Mobile App Screen Content */}
+        {/* Mobile App Screen Content (Original project colors preserved) */}
         <div className="relative flex-1 w-full overflow-hidden">
           {isRealImageSrc(project.mobileScreenshot) ? (
             <img
@@ -62,8 +62,8 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
 
           {/* Subtle Hover Inspect Overlay */}
           {onClick && (
-            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[1px] z-20">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#C5FF45] text-[#0A0A0A] font-display font-bold text-[11px] uppercase tracking-wider shadow-xl">
+            <div className="absolute inset-0 bg-[#171B24]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0145F2] text-white font-condensed font-bold text-xs uppercase tracking-wider shadow-lg">
                 <Maximize2 className="w-3 h-3" />
                 <span>Inspect</span>
               </div>

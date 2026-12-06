@@ -135,17 +135,17 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
           const px = centerX + x2 * scale;
           const py = centerY + y1 * scale;
 
-          // Electric lime depth coloring with gentle, minimal alpha
-          const isLime = (i % 3 === 0);
+          // Electric Blue depth coloring with gentle, minimal alpha
+          const isAccent = (i % 3 === 0);
           const alpha = backgroundMode
-            ? Math.max(0.12, Math.min(0.65, scale * 0.65))
+            ? Math.max(0.14, Math.min(0.65, scale * 0.65))
             : Math.max(0.18, Math.min(1, scale * 0.85));
 
           projected.push({
             x: px,
             y: py,
             z: z2,
-            color: isLime ? `rgba(197, 255, 69, ${alpha})` : `rgba(245, 243, 239, ${alpha * 0.6})`,
+            color: isAccent ? `rgba(1, 69, 242, ${alpha})` : `rgba(23, 27, 36, ${alpha * 0.4})`,
             size: Math.max(1, (backgroundMode ? 1.8 : 2.5) * scale),
           });
         }
@@ -161,7 +161,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
           const dist = Math.hypot(projected[i].x - next.x, projected[i].y - next.y);
           if (dist < maxDist) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(197, 255, 69, ${0.1 * (projected[i].size / 2)})`;
+            ctx.strokeStyle = `rgba(1, 69, 242, ${0.14 * (projected[i].size / 2)})`;
             ctx.moveTo(projected[i].x, projected[i].y);
             ctx.lineTo(next.x, next.y);
             ctx.stroke();
@@ -177,7 +177,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
         }
 
         // Subtle orbital ring around torus
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.strokeStyle = 'rgba(1, 69, 242, 0.08)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(centerX, centerY, R * 1.55, 0, Math.PI * 2);
@@ -199,7 +199,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
             if (dist < 110) {
               const alpha = (1 - dist / 110) * 0.35;
               ctx.beginPath();
-              ctx.strokeStyle = (i + j) % 5 === 0 ? `rgba(197, 255, 69, ${alpha})` : `rgba(245, 243, 239, ${alpha * 0.5})`;
+              ctx.strokeStyle = (i + j) % 5 === 0 ? `rgba(1, 69, 242, ${alpha})` : `rgba(100, 116, 139, ${alpha * 0.5})`;
               ctx.lineWidth = 1;
               ctx.moveTo(n.x, n.y);
               ctx.lineTo(n2.x, n2.y);
@@ -209,7 +209,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
 
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-          ctx.fillStyle = i % 4 === 0 ? '#C5FF45' : '#F5F3EF';
+          ctx.fillStyle = i % 4 === 0 ? '#0145F2' : '#171B24';
           ctx.fill();
         }
 
@@ -235,7 +235,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
 
             ctx.beginPath();
             ctx.arc(px, py, isAccent ? 2.5 : 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = isAccent ? '#C5FF45' : 'rgba(245, 243, 239, 0.4)';
+            ctx.fillStyle = isAccent ? '#0145F2' : 'rgba(23, 27, 36, 0.28)';
             ctx.fill();
           }
         }
@@ -305,25 +305,25 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
 
   // ── WIDGET MODE ── Contained interactive canvas with HUD controls
   return (
-    <div className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none overflow-hidden rounded-2xl border border-white/10 bg-[#121212]/70 backdrop-blur-md group">
+    <div className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none overflow-hidden rounded-2xl border border-[#D5DDE8] bg-white group">
       {/* HUD Telemetry Overlay */}
-      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono-code text-[11px] text-[#8E8E93] bg-[#161616]/80 px-3 py-1.5 rounded-full border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-[#C5FF45] animate-pulse-subtle inline-block" />
+      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono-code text-[11px] text-[#64748B] bg-[#EDF1F5] px-3 py-1.5 rounded-full border border-[#D5DDE8]">
+        <span className="w-2 h-2 rounded-full bg-[#0145F2] animate-pulse-subtle inline-block" />
         <span>SPATIAL CANVAS • {activeMode.toUpperCase()}</span>
-        <span className="text-white/30">|</span>
-        <span className="text-[#C5FF45]">{fps} FPS</span>
+        <span className="text-[#D5DDE8]">|</span>
+        <span className="text-[#0145F2] font-semibold">{fps} FPS</span>
       </div>
 
-      <div className="absolute top-4 right-4 z-10 hidden sm:flex items-center gap-1 font-mono-code text-[11px] text-[#8E8E93] bg-[#161616]/80 px-3 py-1.5 rounded-full border border-white/10">
-        <Compass className="w-3 h-3 text-[#C5FF45]" />
+      <div className="absolute top-4 right-4 z-10 hidden sm:flex items-center gap-1 font-mono-code text-[11px] text-[#64748B] bg-[#EDF1F5] px-3 py-1.5 rounded-full border border-[#D5DDE8]">
+        <Compass className="w-3 h-3 text-[#0145F2]" />
         <span>SYS.AXIS [X: 28.61, Y: 77.20]</span>
       </div>
 
       {/* Mode Selector Buttons */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-[#161616]/90 p-1.5 rounded-full border border-white/15 backdrop-blur-md shadow-2xl">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-[#EDF1F5] p-1.5 rounded-full border border-[#D5DDE8] shadow-sm">
         <button
           onClick={() => { setActiveMode('torus'); soundFx.playHover(); }}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'torus' ? 'bg-[#C5FF45] text-[#101010] font-semibold shadow-sm' : 'text-[#8E8E93] hover:text-[#F5F3EF]'}`}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'torus' ? 'bg-[#0145F2] text-white font-semibold shadow-sm' : 'text-[#64748B] hover:text-[#0145F2]'}`}
         >
           <Orbit className="w-3 h-3" />
           <span>KINETIC TORUS</span>
@@ -331,7 +331,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
 
         <button
           onClick={() => { setActiveMode('mesh'); soundFx.playHover(); }}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'mesh' ? 'bg-[#C5FF45] text-[#101010] font-semibold shadow-sm' : 'text-[#8E8E93] hover:text-[#F5F3EF]'}`}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'mesh' ? 'bg-[#0145F2] text-white font-semibold shadow-sm' : 'text-[#64748B] hover:text-[#0145F2]'}`}
         >
           <Sparkles className="w-3 h-3" />
           <span>NEURAL MESH</span>
@@ -339,7 +339,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
 
         <button
           onClick={() => { setActiveMode('particles'); soundFx.playHover(); }}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'particles' ? 'bg-[#C5FF45] text-[#101010] font-semibold shadow-sm' : 'text-[#8E8E93] hover:text-[#F5F3EF]'}`}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-code transition-all duration-300 ${activeMode === 'particles' ? 'bg-[#0145F2] text-white font-semibold shadow-sm' : 'text-[#64748B] hover:text-[#0145F2]'}`}
         >
           <Waves className="w-3 h-3" />
           <span>WAVE FIELD</span>
@@ -353,7 +353,7 @@ export const InteractiveCoreCanvas: React.FC<InteractiveCoreCanvasProps> = ({
       />
 
       {/* Micro instructions badge */}
-      <div className="absolute bottom-4 right-4 z-10 hidden md:block text-[10px] font-mono-code text-[#8E8E93]/70 pointer-events-none">
+      <div className="absolute bottom-4 right-4 z-10 hidden md:block text-[10px] font-mono-code text-[#64748B] pointer-events-none">
         [CLICK TO PULSE • DRAG TO ROTATE]
       </div>
     </div>

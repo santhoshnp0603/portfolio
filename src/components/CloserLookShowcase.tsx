@@ -135,7 +135,7 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
   };
 
   return (
-    <div className="relative w-full bg-[#0A0A0A]">
+    <div className="relative w-full bg-[#EDF1F5]">
       {/* Interactive Showcase Stage */}
       <div className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden">
         {/* ───────────────────────────────────────────────────────────
@@ -179,20 +179,16 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
           />
         </div>
 
-        {/* Left & Right Edge Fading Gradients */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 lg:w-52 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 lg:w-52 bg-gradient-to-l from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent z-10" />
+        {/* Left & Right Edge Fading Gradients into Canvas Cloud */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 lg:w-52 bg-gradient-to-r from-[#EDF1F5] via-[#EDF1F5]/85 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 lg:w-52 bg-gradient-to-l from-[#EDF1F5] via-[#EDF1F5]/85 to-transparent z-10" />
 
         {/* Subtle Vertical Vignette Blend */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/75 via-transparent to-[#0A0A0A]/85 z-10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EDF1F5]/75 via-transparent to-[#EDF1F5]/85 z-10" />
 
-        {/* Subtle Center Radial Spotlight & Glow Behind Mockup */}
+        {/* Subtle Center Soft Canvas Halo Behind Mockup */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
-          <div className="w-[340px] sm:w-[540px] h-[280px] sm:h-[380px] rounded-full bg-[#0A0A0A]/70 blur-3xl" />
-          <div
-            className="absolute w-[260px] sm:w-[420px] h-[220px] sm:h-[320px] rounded-full blur-[120px] opacity-20 transition-colors duration-700"
-            style={{ backgroundColor: activeProject.accentColor || '#C5FF45' }}
-          />
+          <div className="w-[340px] sm:w-[540px] h-[280px] sm:h-[380px] rounded-full bg-white/70 blur-3xl" />
         </div>
 
         {/* ───────────────────────────────────────────────────────────
@@ -240,19 +236,19 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
       {/* ─────────────────────────────────────────────────────────────
           SYNCHRONIZED ACTIVE PROJECT HUD & MANUAL CONTROLS
           ───────────────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="site-container pt-6 pb-2">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#D5DDE8] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-xs">
           {/* Active Project Identity */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="px-2.5 py-1 rounded-md bg-[#C5FF45] text-[#0A0A0A] font-mono-code font-bold text-xs">
+            <span className="px-2.5 py-1 rounded-md bg-[#0145F2] text-white font-mono-code font-bold text-xs">
               {activeProject.number}
             </span>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h3 className="font-display font-bold text-base sm:text-lg text-[#F5F5F5]">
+                <h3 className="font-condensed font-bold text-xl sm:text-2xl uppercase tracking-tight text-[#171B24]">
                   {activeProject.title.split('—')[0].trim()}
                 </h3>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono-code text-[10px] text-[#C5FF45] uppercase">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0145F2]/8 border border-[#0145F2]/20 font-mono-code text-[10px] text-[#0145F2] font-semibold uppercase">
                   {isMobileProject ? (
                     <>
                       <Smartphone className="w-3 h-3" />
@@ -266,7 +262,7 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
                   )}
                 </span>
               </div>
-              <p className="font-mono-code text-[11px] text-[#999999] mt-0.5">
+              <p className="font-mono-code text-[11px] text-[#64748B] mt-0.5">
                 {activeProject.category} • {activeProject.projectType}
               </p>
             </div>
@@ -286,8 +282,8 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
                     aria-label={`Switch showcase to ${proj.title}`}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? 'w-7 bg-[#C5FF45]'
-                        : 'w-2 bg-white/20 hover:bg-white/40'
+                        ? 'w-7 bg-[#0145F2]'
+                        : 'w-2 bg-[#D5DDE8] hover:bg-[#0145F2]/50'
                     }`}
                   />
                 );
@@ -300,16 +296,16 @@ export const CloserLookShowcase: React.FC<CloserLookShowcaseProps> = ({
                 soundFx.playClick();
                 setIsManuallyPaused((prev) => !prev);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171717] border border-white/10 font-mono-code text-[11px] text-[#F5F5F5] hover:border-[#C5FF45]/50 hover:text-[#C5FF45] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EDF1F5] border border-[#D5DDE8] font-mono-code text-[11px] text-[#171B24] hover:border-[#0145F2] hover:text-[#0145F2] transition-colors cursor-pointer"
             >
               {isManuallyPaused ? (
                 <>
-                  <Play className="w-3 h-3 text-[#C5FF45] fill-current" />
+                  <Play className="w-3 h-3 text-[#0145F2] fill-current" />
                   <span>Resume Cycle</span>
                 </>
               ) : (
                 <>
-                  <Pause className="w-3 h-3 text-[#C5FF45]" />
+                  <Pause className="w-3 h-3 text-[#0145F2]" />
                   <span>{isBgHovered || isDeviceHovered ? 'Hover Paused' : 'Auto-Cycling'}</span>
                 </>
               )}

@@ -191,26 +191,26 @@ export const ToolsSection: React.FC = () => {
   return (
     <section
       id="tools"
-      className="relative py-24 lg:py-32 bg-[#0E0E0E] bg-noise bg-grid-pattern text-[#F5F3EF] border-t border-white/10"
+      className="relative py-24 lg:py-32 bg-[#EDF1F5] bg-noise bg-grid-pattern text-[#171B24] border-t border-[#D5DDE8]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 font-mono-code text-xs text-[#8E8E93] mb-4">
-            <span className="text-[#C5FF45]">04 //</span>
+          <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B] mb-4">
+            <span className="text-[#0145F2] font-bold">04 //</span>
             <span>PROFICIENCY &amp; WORKFLOW</span>
           </div>
-          <h2 className="font-display font-black text-4xl sm:text-6xl tracking-tight text-[#F5F3EF]">
+          <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] uppercase">
             MY CREATIVE TOOLKIT
           </h2>
-          <p className="font-sans-main text-base sm:text-lg text-[#8E8E93] max-w-2xl mt-3">
+          <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-2xl mt-3">
             The tools I use to transform ideas into meaningful experiences.
           </p>
         </div>
 
         {/* Category Tabs: Positioned directly under the title in a horizontal row */}
         <div className="mb-10 overflow-x-auto pb-2">
-          <div className="inline-flex items-center gap-2 p-1.5 bg-[#161616] rounded-2xl border border-white/10">
+          <div className="inline-flex items-center gap-2 p-1.5 bg-white rounded-2xl border border-[#D5DDE8] shadow-xs">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -220,8 +220,8 @@ export const ToolsSection: React.FC = () => {
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-mono-code whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === cat.id
-                    ? 'bg-[#C5FF45] text-[#101010] font-bold shadow-sm'
-                    : 'text-[#8E8E93] hover:text-[#F5F3EF] hover:bg-white/5'
+                    ? 'bg-[#0145F2] text-white font-bold shadow-xs'
+                    : 'text-[#64748B] hover:text-[#0145F2] hover:bg-[#0145F2]/5'
                 }`}
               >
                 {cat.label}
@@ -247,23 +247,23 @@ export const ToolsSection: React.FC = () => {
                 soundFx.playClick();
                 setSelectedTool(tool);
               }}
-              className="p-5 rounded-2xl bg-[#141414] border border-white/10 hover:border-[#C5FF45]/50 transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:bg-[#181818]"
+              className="p-5 rounded-2xl bg-white border border-[#D5DDE8] hover:border-[#0145F2] transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:shadow-md"
             >
               <div>
                 {/* Tool Icon */}
                 <div className="mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-[#EDF1F5] border border-[#D5DDE8] flex items-center justify-center group-hover:scale-105 group-hover:border-[#0145F2]/40 transition-all">
                     {renderToolIcon(tool.icon, tool.color)}
                   </div>
                 </div>
 
                 {/* Name */}
-                <h4 className="font-display font-bold text-lg text-[#F5F3EF] mb-2 group-hover:text-[#C5FF45] transition-colors">
+                <h4 className="font-condensed font-bold text-2xl uppercase tracking-tight text-[#171B24] mb-2 group-hover:text-[#0145F2] transition-colors">
                   {tool.name}
                 </h4>
 
                 {/* Primary Workflow */}
-                <p className="font-sans-main text-xs text-[#8E8E93] leading-relaxed">
+                <p className="font-sans-main text-xs text-[#64748B] leading-relaxed">
                   {tool.usage}
                 </p>
               </div>
@@ -272,10 +272,10 @@ export const ToolsSection: React.FC = () => {
         </div>
 
         {/* Bottom Interactive Workflow Strip */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#141414] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 font-mono-code text-xs text-[#8E8E93]">
+        <div className="mt-12 p-6 rounded-2xl bg-white border border-[#D5DDE8] flex flex-col md:flex-row items-center justify-between gap-6 font-mono-code text-xs text-[#64748B]">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C5FF45] animate-pulse-subtle" />
-            <span className="text-[#F5F3EF] font-bold">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0145F2] animate-pulse-subtle" />
+            <span className="text-[#171B24] font-bold">
               {selectedTool
                 ? `ACTIVE INSPECTION: ${selectedTool.name.toUpperCase()}`
                 : 'ZERO CODE-DESIGN HANDOFF FRICTION'}
@@ -283,9 +283,9 @@ export const ToolsSection: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-4 text-[11px]">
             <span>FIGMA TO REACT TOKENS</span>
-            <span className="text-white/20">→</span>
+            <span className="text-[#0145F2] font-bold">→</span>
             <span>GSAP MOTION CURVES</span>
-            <span className="text-white/20">→</span>
+            <span className="text-[#0145F2] font-bold">→</span>
             <span>PRODUCTION COMPONENT TESTS</span>
           </div>
         </div>

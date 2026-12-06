@@ -89,18 +89,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onConta
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#101010] bg-noise bg-grid-pattern px-4 sm:px-6 lg:px-8 py-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#EDF1F5] bg-noise bg-grid-pattern py-20"
     >
       {/* 3D Kinetic Torus Centered Background Animation */}
       <InteractiveCoreCanvas backgroundMode />
 
-      {/* Subtle Ambient Radial Highlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#C5FF45]/5 rounded-full blur-[160px] pointer-events-none" />
-
       {/* Centered Middle-Aligned Hero Content */}
-      <div className="max-w-6xl mx-auto w-full z-10 relative flex flex-col items-center justify-center text-center">
+      <div className="site-container z-10 relative flex flex-col items-center justify-center text-center">
         {/* Kinetic Hero Headline */}
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] tracking-tight leading-[1.14] sm:leading-[1.06] text-[#F5F3EF] max-w-5xl mx-auto text-center select-none">
+        <h1 className="font-condensed font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[6.2rem] tracking-tight leading-[1.06] sm:leading-[1.02] text-[#0145F2] max-w-5xl mx-auto text-center select-none">
           {/* Kinetic "Designing" word: Letter-by-letter font morphing with ZERO layout shift */}
           <span
             className="relative inline-block mr-3 sm:mr-4 align-baseline text-left select-none cursor-pointer group transition-transform duration-300 hover:scale-[1.02]"
@@ -145,7 +142,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onConta
                         fontWeight: currentFont.weight,
                         fontStyle: currentFont.italic ? 'italic' : 'normal',
                       }}
-                      className="absolute left-0 top-0 w-full text-center text-[#C5FF45] select-none pointer-events-none drop-shadow-[0_0_16px_rgba(197,255,69,0.25)]"
+                      className="absolute left-0 top-0 w-full text-center text-[#171B24] select-none pointer-events-none"
                     >
                       {item.char}
                     </motion.span>
@@ -155,12 +152,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onConta
             })}
           </span>
 
-          <span className="inline-block mr-3 sm:mr-4">digital</span>
-          <span className="inline-block mr-3 sm:mr-4">experiences</span>
-          <span className="inline-block mr-3 sm:mr-4">that</span>
-          <span className="inline-block mr-3 sm:mr-4">make</span>
-          <span className="inline-block mr-3 sm:mr-4">an</span>
-          <span className="inline-block text-[#C5FF45] underline decoration-[#C5FF45]/40 decoration-wavy decoration-2 underline-offset-8">
+          <span className="inline-block mr-3 sm:mr-4 uppercase">digital</span>
+          <span className="inline-block mr-3 sm:mr-4 uppercase">experiences</span>
+          <span className="inline-block mr-3 sm:mr-4 uppercase">that</span>
+          <span className="inline-block mr-3 sm:mr-4 uppercase">make</span>
+          <span className="inline-block mr-3 sm:mr-4 uppercase">an</span>
+          <span className="inline-block uppercase text-[#0145F2] underline decoration-[#0145F2]/35 decoration-2 underline-offset-8">
             impact.
           </span>
         </h1>
@@ -178,7 +175,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onConta
               onExploreWork();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#C5FF45] text-[#101010] font-display font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_35px_rgba(197,255,69,0.5)] hover:scale-105 cursor-pointer"
+            className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0145F2] hover:bg-[#0136C0] text-white font-condensed font-bold text-base tracking-wider uppercase transition-all duration-300 shadow-sm hover:scale-[1.02] cursor-pointer"
           >
             <span>EXPLORE MY WORK</span>
             <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
@@ -190,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onConta
               onContactClick();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#181818]/90 backdrop-blur-md border border-white/15 text-[#F5F3EF] hover:border-[#C5FF45] hover:text-[#C5FF45] font-display font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white border border-[#D5DDE8] text-[#171B24] hover:border-[#0145F2] hover:text-[#0145F2] font-condensed font-bold text-base tracking-wider uppercase transition-all duration-300 hover:scale-[1.02] cursor-pointer"
           >
             <span>LET&apos;S TALK</span>
             <ArrowUpRight className="w-4 h-4" />

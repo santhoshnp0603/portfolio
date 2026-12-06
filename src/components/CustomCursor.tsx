@@ -66,7 +66,7 @@ export const CustomCursor: React.FC = () => {
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
       {/* Central Cursor Point */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#C5FF45] rounded-full -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#0145F2] rounded-full -translate-x-1/2 -translate-y-1/2"
         style={{
           x: mouseX,
           y: mouseY,
@@ -75,7 +75,7 @@ export const CustomCursor: React.FC = () => {
 
       {/* Outer Magnetic Follower Ring */}
       <motion.div
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center font-mono-code text-[10px] tracking-wider uppercase font-semibold text-[#101010] shadow-2xl"
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center font-mono-code text-[10px] tracking-wider uppercase font-semibold text-white shadow-lg"
         style={{
           x: smoothX,
           y: smoothY,
@@ -85,16 +85,16 @@ export const CustomCursor: React.FC = () => {
           height: cursorVariant === 'project' ? 88 : cursorVariant === 'hover' ? 44 : 28,
           backgroundColor:
             cursorVariant === 'project'
-              ? '#C5FF45'
+              ? '#0145F2'
               : cursorVariant === 'hover'
-              ? 'rgba(197, 255, 69, 0.2)'
+              ? 'rgba(1, 69, 242, 0.12)'
               : 'transparent',
           borderColor:
             cursorVariant === 'project'
-              ? '#C5FF45'
+              ? '#0145F2'
               : cursorVariant === 'hover'
-              ? '#C5FF45'
-              : 'rgba(245, 243, 239, 0.4)',
+              ? '#0145F2'
+              : 'rgba(23, 27, 36, 0.35)',
           borderWidth: cursorVariant === 'project' ? 0 : 1.5,
           borderRadius: 9999,
           scale: cursorVariant === 'hover' ? 1.2 : 1,

@@ -70,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#C5FF45', '#FFFFFF', '#8E8E93'],
+        colors: ['#0145F2', '#171B24', '#FFFFFF', '#D5DDE8'],
       });
     }, 800);
   };
@@ -102,15 +102,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
     switch (type) {
       case 'linkedin':
         return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-[#C5FF45]">
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-[#0145F2]">
             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
           </svg>
         );
       case 'behance':
-        return <Sparkles className="w-4 h-4 text-[#C5FF45]" />;
+        return <Sparkles className="w-4 h-4 text-[#0145F2]" />;
       case 'dribbble':
         return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-2 text-[#C5FF45]">
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-2 text-[#0145F2]">
             <circle cx="12" cy="12" r="10" />
             <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
             <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
@@ -119,7 +119,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         );
       default:
         return (
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-2 text-[#C5FF45]">
+          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-2 text-[#0145F2]">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -131,22 +131,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
   return (
     <section
       id="contact"
-      className="relative py-24 lg:py-36 bg-[#0E0E0E] bg-noise bg-grid-pattern text-[#F5F3EF] border-t border-white/10"
+      className="relative py-24 lg:py-36 bg-[#EDF1F5] bg-noise bg-grid-pattern text-[#171B24] border-t border-[#D5DDE8]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Header */}
         <div className="mb-16 max-w-4xl">
-          <div className="flex items-center gap-3 font-mono-code text-xs text-[#8E8E93] mb-4">
-            <span className="text-[#C5FF45]">06 //</span>
+          <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B] mb-4">
+            <span className="text-[#0145F2] font-bold">06 //</span>
             <span>GET IN TOUCH</span>
           </div>
 
-          <h2 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-[#F5F3EF] leading-[1.02]">
+          <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] leading-[0.98] uppercase">
             HAVE AN IDEA? <br />
-            <span className="text-[#C5FF45] italic font-normal">LET&apos;S MAKE IT HAPPEN.</span>
+            <span className="text-[#171B24]">LET&apos;S MAKE IT HAPPEN.</span>
           </h2>
 
-          <p className="font-sans-main text-base sm:text-xl text-[#8E8E93] mt-6 max-w-2xl leading-relaxed">
+          <p className="font-sans-main text-base sm:text-xl text-[#64748B] mt-6 max-w-2xl leading-relaxed">
             Whether you&apos;re initiating a 0-to-1 product venture, reimagining an enterprise design system, or crafting a category-defining web experience — I&apos;m ready to collaborate.
           </p>
         </div>
@@ -156,39 +156,39 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
           {/* Left Column (5 Cols): Direct Contacts, Email Copy, Resume & Socials */}
           <div className="lg:col-span-5 space-y-6">
             {/* 1-Click Copy Email Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#141414] border border-white/10 hover:border-[#C5FF45]/50 transition-colors">
-              <span className="font-mono-code text-xs text-[#8E8E93] block mb-2 uppercase">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D5DDE8] hover:border-[#0145F2]/50 transition-colors shadow-xs">
+              <span className="font-mono-code text-xs text-[#64748B] block mb-2 uppercase">
                 // DIRECT INBOX
               </span>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                 <a
                   href={`mailto:${emailAddress}`}
-                  className="font-display font-bold text-xl sm:text-2xl text-[#F5F3EF] hover:text-[#C5FF45] transition-colors break-all"
+                  className="font-condensed font-bold text-2xl sm:text-3xl text-[#171B24] hover:text-[#0145F2] transition-colors break-all"
                 >
                   {emailAddress}
                 </a>
 
                 <button
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#202020] hover:bg-[#C5FF45] hover:text-[#101010] font-mono-code text-xs transition-all cursor-pointer self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#EDF1F5] border border-[#D5DDE8] text-[#171B24] hover:bg-[#0145F2] hover:text-white hover:border-[#0145F2] font-mono-code text-xs transition-all cursor-pointer self-start sm:self-auto shrink-0"
                 >
-                  {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#101010]" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedEmail ? 'COPIED TO CLIPBOARD!' : 'COPY EMAIL'}</span>
+                  {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedEmail ? 'COPIED!' : 'COPY EMAIL'}</span>
                 </button>
               </div>
 
-              <p className="font-sans-main text-xs text-[#8E8E93]">
+              <p className="font-sans-main text-xs text-[#64748B]">
                 Average response time: Within 12 hours. Guaranteed NDA confidentiality.
               </p>
             </div>
 
             {/* Resume Button Card */}
-            <div className="p-6 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-between">
+            <div className="p-6 rounded-2xl bg-white border border-[#D5DDE8] flex items-center justify-between shadow-xs">
               <div>
-                <span className="font-mono-code text-xs text-[#C5FF45] block font-bold">
+                <span className="font-mono-code text-xs text-[#0145F2] block font-bold">
                   OFFICIAL RESUME
                 </span>
-                <span className="font-sans-main text-sm text-[#F5F3EF]">
+                <span className="font-sans-main text-sm text-[#171B24]">
                   Download CV / View Interactive Sheet
                 </span>
               </div>
@@ -198,7 +198,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   soundFx.playClick();
                   onOpenResume();
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#202020] hover:bg-[#C5FF45] hover:text-[#101010] font-mono-code text-xs font-bold transition-all cursor-pointer group"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0145F2] hover:bg-[#0136C0] text-white font-mono-code text-xs font-bold transition-all cursor-pointer group"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>VIEW RESUME</span>
@@ -207,8 +207,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
             </div>
 
             {/* Social Network Profiles */}
-            <div className="p-6 rounded-2xl bg-[#141414] border border-white/10">
-              <span className="font-mono-code text-xs text-[#8E8E93] block mb-4 uppercase">
+            <div className="p-6 rounded-2xl bg-white border border-[#D5DDE8] shadow-xs">
+              <span className="font-mono-code text-xs text-[#64748B] block mb-4 uppercase">
                 // SOCIAL ECOSYSTEM
               </span>
               <div className="space-y-3">
@@ -220,15 +220,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       target="_blank"
                       rel="noopener noreferrer"
                       onMouseEnter={() => soundFx.playHover()}
-                      className="flex items-center justify-between p-3 rounded-xl bg-[#181818] hover:bg-[#202020] border border-white/5 hover:border-white/20 transition-all group"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] hover:bg-[#EDF1F5] border border-[#D5DDE8] hover:border-[#0145F2]/50 transition-all group"
                     >
                       <div className="flex items-center gap-3">
                         {renderSocialIcon(s.type)}
-                        <span className="font-display font-bold text-sm text-[#F5F3EF] group-hover:text-[#C5FF45] transition-colors">
+                        <span className="font-condensed font-bold text-lg uppercase text-[#171B24] group-hover:text-[#0145F2] transition-colors">
                           {s.name}
                         </span>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#8E8E93] group-hover:text-[#C5FF45] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#0145F2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   );
                 })}
@@ -238,27 +238,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
 
           {/* Right Column (7 Cols): Working Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-10 rounded-3xl bg-[#141414] border border-white/10 relative overflow-hidden">
+            <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#D5DDE8] relative overflow-hidden shadow-xs">
               {isSubmitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="py-12 text-center flex flex-col items-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#C5FF45]/20 border border-[#C5FF45] flex items-center justify-center text-[#C5FF45] mb-6">
+                  <div className="w-16 h-16 rounded-full bg-[#0145F2]/10 border border-[#0145F2] flex items-center justify-center text-[#0145F2] mb-6">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F3EF] mb-3">
+                  <h3 className="font-condensed font-extrabold text-3xl sm:text-4xl uppercase text-[#0145F2] mb-3">
                     MESSAGE TRANSMITTED
                   </h3>
-                  <p className="font-sans-main text-base text-[#8E8E93] max-w-md mb-6 leading-relaxed">
-                    Thank you, <strong className="text-[#F5F3EF]">{formData.name}</strong>. Your project brief has been received. I will review your requirements and respond within 12 hours.
+                  <p className="font-sans-main text-base text-[#64748B] max-w-md mb-6 leading-relaxed">
+                    Thank you, <strong className="text-[#171B24]">{formData.name}</strong>. Your project brief has been received. I will review your requirements and respond within 12 hours.
                   </p>
 
-                  <div className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 font-mono-code text-xs text-[#8E8E93] text-left max-w-sm w-full mb-8 space-y-1">
-                    <div>SUBJECT: <span className="text-[#F5F3EF]">{formData.subject}</span></div>
-                    <div>EMAIL: <span className="text-[#C5FF45]">{formData.email}</span></div>
-                    <div>TICKET: <span className="text-[#F5F3EF]">#SK-{(Math.random() * 9000 + 1000).toFixed(0)}</span></div>
+                  <div className="p-4 rounded-xl bg-[#EDF1F5] border border-[#D5DDE8] font-mono-code text-xs text-[#64748B] text-left max-w-sm w-full mb-8 space-y-1">
+                    <div>SUBJECT: <span className="text-[#171B24] font-semibold">{formData.subject}</span></div>
+                    <div>EMAIL: <span className="text-[#0145F2] font-semibold">{formData.email}</span></div>
+                    <div>TICKET: <span className="text-[#171B24] font-semibold">#SK-{(Math.random() * 9000 + 1000).toFixed(0)}</span></div>
                   </div>
 
                   <button
@@ -271,18 +271,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                         message: '',
                       });
                     }}
-                    className="px-6 py-2.5 rounded-full bg-[#202020] hover:bg-[#C5FF45] hover:text-[#101010] font-mono-code text-xs transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#0145F2] hover:bg-[#0136C0] text-white font-mono-code text-xs font-bold transition-colors cursor-pointer"
                   >
                     SEND ANOTHER MESSAGE
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <span className="font-mono-code text-xs text-[#C5FF45] font-bold uppercase">
+                  <div className="flex items-center justify-between pb-4 border-b border-[#D5DDE8]">
+                    <span className="font-mono-code text-xs text-[#0145F2] font-bold uppercase">
                       // START A PROJECT INQUIRY
                     </span>
-                    <span className="font-mono-code text-[11px] text-[#8E8E93]">
+                    <span className="font-mono-code text-[11px] text-[#64748B]">
                       * REQUIRED FIELDS
                     </span>
                   </div>
@@ -290,7 +290,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block font-mono-code text-xs text-[#8E8E93] mb-2 uppercase">
+                      <label className="block font-mono-code text-xs text-[#64748B] mb-2 uppercase">
                         YOUR NAME *
                       </label>
                       <input
@@ -298,17 +298,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Sarah Jenkins"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#1A1A1A] border text-sm text-[#F5F3EF] placeholder-[#666] focus:outline-none focus:border-[#C5FF45] transition-colors ${
-                          errors.name ? 'border-[#FF5F56]' : 'border-white/10'
+                        className={`w-full px-4 py-3 rounded-xl bg-[#F7F9FC] border text-sm text-[#171B24] placeholder-[#94A3B8] focus:outline-none focus:border-[#0145F2] focus:bg-white transition-colors ${
+                          errors.name ? 'border-red-500' : 'border-[#D5DDE8]'
                         }`}
                       />
                       {errors.name && (
-                        <p className="font-mono-code text-[11px] text-[#FF5F56] mt-1">{errors.name}</p>
+                        <p className="font-mono-code text-[11px] text-red-600 mt-1">{errors.name}</p>
                       )}
                     </div>
 
                     <div>
-                      <label className="block font-mono-code text-xs text-[#8E8E93] mb-2 uppercase">
+                      <label className="block font-mono-code text-xs text-[#64748B] mb-2 uppercase">
                         EMAIL ADDRESS *
                       </label>
                       <input
@@ -316,12 +316,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="sarah@company.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#1A1A1A] border text-sm text-[#F5F3EF] placeholder-[#666] focus:outline-none focus:border-[#C5FF45] transition-colors ${
-                          errors.email ? 'border-[#FF5F56]' : 'border-white/10'
+                        className={`w-full px-4 py-3 rounded-xl bg-[#F7F9FC] border text-sm text-[#171B24] placeholder-[#94A3B8] focus:outline-none focus:border-[#0145F2] focus:bg-white transition-colors ${
+                          errors.email ? 'border-red-500' : 'border-[#D5DDE8]'
                         }`}
                       />
                       {errors.email && (
-                        <p className="font-mono-code text-[11px] text-[#FF5F56] mt-1">{errors.email}</p>
+                        <p className="font-mono-code text-[11px] text-red-600 mt-1">{errors.email}</p>
                       )}
                     </div>
                   </div>
@@ -329,7 +329,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
 
                   {/* Subject Line */}
                   <div>
-                    <label className="block font-mono-code text-xs text-[#8E8E93] mb-2 uppercase">
+                    <label className="block font-mono-code text-xs text-[#64748B] mb-2 uppercase">
                       PROJECT SUBJECT *
                     </label>
                     <input
@@ -337,18 +337,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. Redesigning our SaaS Telemetry Dashboard"
-                      className={`w-full px-4 py-3 rounded-xl bg-[#1A1A1A] border text-sm text-[#F5F3EF] placeholder-[#666] focus:outline-none focus:border-[#C5FF45] transition-colors ${
-                        errors.subject ? 'border-[#FF5F56]' : 'border-white/10'
+                      className={`w-full px-4 py-3 rounded-xl bg-[#F7F9FC] border text-sm text-[#171B24] placeholder-[#94A3B8] focus:outline-none focus:border-[#0145F2] focus:bg-white transition-colors ${
+                        errors.subject ? 'border-red-500' : 'border-[#D5DDE8]'
                       }`}
                     />
                     {errors.subject && (
-                      <p className="font-mono-code text-[11px] text-[#FF5F56] mt-1">{errors.subject}</p>
+                      <p className="font-mono-code text-[11px] text-red-600 mt-1">{errors.subject}</p>
                     )}
                   </div>
 
                   {/* Message Body */}
                   <div>
-                    <label className="block font-mono-code text-xs text-[#8E8E93] mb-2 uppercase">
+                    <label className="block font-mono-code text-xs text-[#64748B] mb-2 uppercase">
                       MESSAGE &amp; CONTEXT *
                     </label>
                     <textarea
@@ -356,12 +356,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell me about your product vision, target timeline, key challenges, or existing stack..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#1A1A1A] border text-sm text-[#F5F3EF] placeholder-[#666] focus:outline-none focus:border-[#C5FF45] transition-colors resize-none ${
-                        errors.message ? 'border-[#FF5F56]' : 'border-white/10'
+                      className={`w-full px-4 py-3 rounded-xl bg-[#F7F9FC] border text-sm text-[#171B24] placeholder-[#94A3B8] focus:outline-none focus:border-[#0145F2] focus:bg-white transition-colors resize-none ${
+                        errors.message ? 'border-red-500' : 'border-[#D5DDE8]'
                       }`}
                     />
                     {errors.message && (
-                      <p className="font-mono-code text-[11px] text-[#FF5F56] mt-1">{errors.message}</p>
+                      <p className="font-mono-code text-[11px] text-red-600 mt-1">{errors.message}</p>
                     )}
                   </div>
 
@@ -369,7 +369,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-full bg-[#C5FF45] hover:bg-white text-[#101010] font-display font-black text-sm tracking-wider uppercase transition-all duration-300 shadow-[0_0_30px_rgba(197,255,69,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                    className="w-full py-4 rounded-full bg-[#0145F2] hover:bg-[#0136C0] text-white font-condensed font-extrabold text-base tracking-wider uppercase transition-all duration-300 shadow-sm flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                   >
                     <span>{isSubmitting ? 'TRANSMITTING BRIEF...' : 'START A PROJECT'}</span>
                     <Send className="w-4 h-4" />

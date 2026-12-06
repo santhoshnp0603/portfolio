@@ -32,30 +32,30 @@ export const DesktopMockup: React.FC<DesktopMockupProps> = ({ project, onClick }
           onClick();
         }
       }}
-      className="group relative w-full max-w-[720px] aspect-[16/10] rounded-2xl bg-[#171717] border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col cursor-pointer transition-transform duration-500 hover:scale-[1.01]"
+      className="group relative w-full max-w-[720px] aspect-[16/10] rounded-2xl bg-white border border-[#D5DDE8] shadow-[0_24px_70px_rgba(23,27,36,0.16)] overflow-hidden flex flex-col cursor-pointer transition-transform duration-500 hover:scale-[1.01]"
     >
       {/* Minimal Browser Toolbar */}
-      <div className="h-9 sm:h-10 px-3.5 sm:px-4 bg-[#111111] border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+      <div className="h-9 sm:h-10 px-3.5 sm:px-4 bg-[#F7F9FC] border-b border-[#D5DDE8] flex items-center justify-between gap-3 shrink-0">
         {/* Window Traffic Lights */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
         </div>
 
         {/* Minimal URL Bar */}
-        <div className="flex-1 max-w-md mx-auto flex items-center justify-center gap-1.5 px-3 py-1 rounded-md bg-[#0A0A0A] border border-white/10 font-mono-code text-[10px] sm:text-[11px] text-[#999999] truncate">
-          <Lock className="w-2.5 h-2.5 text-[#C5FF45] shrink-0" />
+        <div className="flex-1 max-w-md mx-auto flex items-center justify-center gap-1.5 px-3 py-1 rounded-md bg-white border border-[#D5DDE8] font-mono-code text-[10px] sm:text-[11px] text-[#64748B] truncate">
+          <Lock className="w-2.5 h-2.5 text-[#0145F2] shrink-0" />
           <span className="truncate">{displayUrl}</span>
         </div>
 
         {/* Platform Indicator */}
-        <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono-code text-[9px] text-[#999999] tracking-wider uppercase shrink-0">
+        <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-[#EDF1F5] border border-[#D5DDE8] font-mono-code text-[9px] text-[#0145F2] font-bold tracking-wider uppercase shrink-0">
           WEB
         </span>
       </div>
 
-      {/* Browser Viewport Content */}
+      {/* Browser Viewport Content (Original project colors preserved) */}
       <div className="relative flex-1 w-full bg-[#0A0A0A] overflow-hidden">
         {isRealImageSrc(project.webScreenshot) ? (
           <img
@@ -72,8 +72,8 @@ export const DesktopMockup: React.FC<DesktopMockupProps> = ({ project, onClick }
 
         {/* Subtle Hover Inspect Cue */}
         {onClick && (
-          <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[1px]">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C5FF45] text-[#0A0A0A] font-display font-bold text-xs uppercase tracking-wider shadow-xl">
+          <div className="absolute inset-0 bg-[#171B24]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0145F2] text-white font-condensed font-bold text-sm uppercase tracking-wider shadow-lg">
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Inspect {shortTitle}</span>
             </div>

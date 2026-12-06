@@ -100,7 +100,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#101010] text-[#F5F3EF] selection:bg-[#C5FF45] selection:text-[#101010]">
+    <div className="relative min-h-screen bg-[#EDF1F5] text-[#171B24] selection:bg-[#0145F2] selection:text-white">
       {/* Custom Fluid Magnetic Cursor */}
       <CustomCursor />
 

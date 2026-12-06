@@ -24,7 +24,7 @@ const isRealImageSrc = (src?: string): boolean => {
 
 /**
  * Reusable horizontal infinite marquee row for background project thumbnails.
- * Uses GPU-accelerated CSS transforms and seamless duplicate rendering.
+ * Preserves original project artwork colors while integrating cleanly into #EDF1F5.
  */
 export const MarqueeRow: React.FC<MarqueeRowProps> = ({
   items,
@@ -52,34 +52,34 @@ export const MarqueeRow: React.FC<MarqueeRowProps> = ({
             onClick={() => onSelectProject(item.project)}
             tabIndex={ariaHidden ? -1 : 0}
             aria-label={`Preview ${shortName}`}
-            className={`group relative w-[168px] h-[110px] sm:w-[224px] sm:h-[144px] lg:w-[272px] lg:h-[174px] rounded-xl sm:rounded-2xl overflow-hidden border bg-[#111111] shrink-0 text-left cursor-pointer transition-all duration-500 ${
+            className={`group relative w-[168px] h-[110px] sm:w-[224px] sm:h-[144px] lg:w-[272px] lg:h-[174px] rounded-xl sm:rounded-2xl overflow-hidden border bg-white shrink-0 text-left cursor-pointer transition-all duration-500 ${
               isActive
-                ? 'opacity-80 blur-0 border-[#C5FF45]/45 shadow-[0_0_24px_rgba(197,255,69,0.14)]'
-                : 'opacity-40 blur-[1.5px] border-white/10 hover:opacity-85 hover:blur-0 hover:border-white/25'
+                ? 'opacity-95 blur-0 border-[#0145F2] shadow-[0_10px_28px_rgba(1,69,242,0.14)]'
+                : 'opacity-50 blur-[1.2px] border-[#D5DDE8] hover:opacity-90 hover:blur-0 hover:border-[#0145F2]/50'
             }`}
           >
-            {/* Thumbnail Artwork */}
+            {/* Thumbnail Artwork (original colors preserved) */}
             <div className="w-full h-full pointer-events-none overflow-hidden">
               {renderThumbnailVisual(item)}
             </div>
 
-            {/* Dark Atmospheric Overlay to blend into #0A0A0A */}
+            {/* Subtle Canvas Cloud veil on inactive items */}
             <div
               className={`absolute inset-0 transition-opacity duration-500 pointer-events-none ${
-                isActive ? 'bg-[#0A0A0A]/25' : 'bg-[#0A0A0A]/55 group-hover:bg-[#0A0A0A]/25'
+                isActive ? 'bg-transparent' : 'bg-[#EDF1F5]/35 group-hover:bg-transparent'
               }`}
             />
 
-            {/* Subtle Bottom Project Label */}
-            <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/90 via-black/60 to-transparent flex items-center justify-between">
-              <span className="font-mono-code text-[9px] sm:text-[10px] text-[#F5F5F5] truncate">
+            {/* Clean Bottom Project Label */}
+            <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-white/95 border-t border-[#D5DDE8] flex items-center justify-between">
+              <span className="font-mono-code text-[9px] sm:text-[10px] font-semibold text-[#171B24] truncate">
                 {shortName}
               </span>
               <span
                 className={`font-mono-code text-[8px] uppercase px-1.5 py-0.5 rounded ${
                   isActive
-                    ? 'bg-[#C5FF45] text-[#0A0A0A] font-bold'
-                    : 'bg-white/10 text-[#999999]'
+                    ? 'bg-[#0145F2] text-white font-bold'
+                    : 'bg-[#EDF1F5] text-[#64748B]'
                 }`}
               >
                 {item.project.platformType}
@@ -124,22 +124,15 @@ function renderThumbnailVisual(item: MarqueeThumbnailItem) {
 
   if (variant === 'editorial') {
     return (
-      <div className="relative w-full h-full p-3.5 sm:p-4 flex flex-col justify-between bg-gradient-to-br from-[#171717] via-[#111111] to-[#0A0A0A]">
-        <div
-          className="absolute -top-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-30"
-          style={{ backgroundColor: project.accentColor }}
-        />
-        <span className="font-mono-code text-[8px] sm:text-[9px] text-[#999999] relative z-10">
+      <div className="relative w-full h-full p-3.5 sm:p-4 flex flex-col justify-between bg-[#F7F9FC]">
+        <span className="font-mono-code text-[8px] sm:text-[9px] text-[#64748B] relative z-10">
           {project.number} // {project.category.toUpperCase()}
         </span>
-        <div className="relative z-10">
-          <div className="font-display font-black text-base sm:text-xl tracking-tight text-[#F5F5F5] leading-none truncate">
+        <div className="relative z-10 pb-5">
+          <div className="font-condensed font-black text-lg sm:text-2xl tracking-tight text-[#0145F2] leading-none truncate uppercase">
             {shortName}
           </div>
-          <div
-            className="font-mono-code text-[9px] sm:text-[10px] mt-1 font-bold"
-            style={{ color: project.accentColor }}
-          >
+          <div className="font-mono-code text-[9px] sm:text-[10px] mt-1 font-bold text-[#171B24] truncate">
             {project.impactMetrics[0]?.value} {project.impactMetrics[0]?.label}
           </div>
         </div>

@@ -96,25 +96,25 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className="relative py-24 lg:py-36 bg-[#101010] bg-noise bg-grid-pattern text-[#F5F3EF] border-t border-white/10"
+      className="relative py-24 lg:py-36 bg-[#EDF1F5] bg-noise bg-grid-pattern text-[#171B24] border-t border-[#D5DDE8]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Header */}
         <div className="mb-16">
-          <div className="flex items-center gap-3 font-mono-code text-xs text-[#8E8E93] mb-4">
-            <span className="text-[#C5FF45]">05 //</span>
+          <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B] mb-4">
+            <span className="text-[#0145F2] font-bold">05 //</span>
             <span>PROFESSIONAL TIMELINE</span>
           </div>
-          <h2 className="font-display font-black text-4xl sm:text-6xl tracking-tight text-[#F5F3EF]">
+          <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] uppercase">
             MY JOURNEY SO FAR
           </h2>
-          <p className="font-sans-main text-base sm:text-lg text-[#8E8E93] max-w-xl mt-3">
+          <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-xl mt-3">
             A chronological timeline of roles, milestones, and high-impact design leadership.
           </p>
         </div>
 
         {/* Modern Vertical Timeline */}
-        <div className="relative border-l border-white/15 pl-6 sm:pl-10 ml-3 sm:ml-6 space-y-10">
+        <div className="relative border-l-2 border-[#D5DDE8] pl-6 sm:pl-10 ml-3 sm:ml-6 space-y-10">
           {timelineData.map((item, idx) => {
             const isExpanded = expandedId === item.id;
             return (
@@ -128,24 +128,24 @@ export const ExperienceSection: React.FC = () => {
               >
                 {/* Timeline Dot Indicator */}
                 <div
-                  className={`absolute -left-[31px] sm:-left-[47px] top-6 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
+                  className={`absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                     item.isCurrent
-                      ? 'bg-[#C5FF45] border-[#C5FF45] shadow-[0_0_15px_#C5FF45]'
-                      : 'bg-[#101010] border-white/40 group-hover:border-[#C5FF45]'
+                      ? 'bg-[#0145F2] border-[#0145F2]'
+                      : 'bg-white border-[#B8C4D4] group-hover:border-[#0145F2]'
                   }`}
                 >
                   {item.isCurrent && (
-                    <span className="absolute -inset-1 rounded-full bg-[#C5FF45]/30 animate-ping" />
+                    <span className="absolute -inset-1.5 rounded-full bg-[#0145F2]/25 animate-ping" />
                   )}
                 </div>
 
                 {/* Timeline Card */}
                 <div
                   onClick={() => toggleExpand(item.id)}
-                  className={`p-6 sm:p-8 rounded-2xl bg-[#141414] border transition-all duration-300 cursor-pointer ${
+                  className={`p-6 sm:p-8 rounded-2xl bg-white border transition-all duration-300 cursor-pointer ${
                     isExpanded
-                      ? 'border-[#C5FF45]/50 shadow-[0_0_30px_rgba(197,255,69,0.08)] bg-[#171717]'
-                      : 'border-white/10 hover:border-white/30 hover:bg-[#161616]'
+                      ? 'border-[#0145F2] shadow-[0_12px_32px_rgba(1,69,242,0.08)]'
+                      : 'border-[#D5DDE8] hover:border-[#0145F2]/50 hover:shadow-sm'
                   }`}
                 >
                   {/* Top Bar: Role & Period */}
@@ -153,37 +153,37 @@ export const ExperienceSection: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         {item.type === 'education' ? (
-                          <GraduationCap className="w-4 h-4 text-[#C5FF45]" />
+                          <GraduationCap className="w-4 h-4 text-[#0145F2]" />
                         ) : (
-                          <Briefcase className="w-4 h-4 text-[#C5FF45]" />
+                          <Briefcase className="w-4 h-4 text-[#0145F2]" />
                         )}
-                        <span className="font-mono-code text-xs text-[#C5FF45] font-semibold">
+                        <span className="font-mono-code text-xs text-[#0145F2] font-semibold">
                           {item.company}
                         </span>
                         {item.isCurrent && (
-                          <span className="text-[10px] font-mono-code bg-[#C5FF45] text-[#101010] px-2 py-0.5 rounded-full font-bold">
+                          <span className="text-[10px] font-mono-code bg-[#0145F2] text-white px-2.5 py-0.5 rounded-full font-bold">
                             CURRENT ROLE
                           </span>
                         )}
                       </div>
-                      <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#F5F3EF] group-hover:text-[#C5FF45] transition-colors">
+                      <h3 className="font-condensed font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[#171B24] group-hover:text-[#0145F2] transition-colors">
                         {item.role}
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-3 font-mono-code text-xs text-[#8E8E93]">
+                    <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B]">
                       <div className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
+                        <Calendar className="w-3.5 h-3.5 text-[#0145F2]" />
                         <span>{item.period}</span>
                       </div>
-                      <div className="w-7 h-7 rounded-full bg-[#202020] flex items-center justify-center text-[#8E8E93] group-hover:text-[#C5FF45] transition-colors">
+                      <div className="w-7 h-7 rounded-full bg-[#EDF1F5] border border-[#D5DDE8] flex items-center justify-center text-[#64748B] group-hover:text-[#0145F2] group-hover:border-[#0145F2]/40 transition-colors">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </div>
                   </div>
 
                   {/* Short Summary */}
-                  <p className="font-sans-main text-sm sm:text-base text-[#8E8E93] leading-relaxed mb-4">
+                  <p className="font-sans-main text-sm sm:text-base text-[#64748B] leading-relaxed mb-4">
                     {item.shortDesc}
                   </p>
 
@@ -193,15 +193,15 @@ export const ExperienceSection: React.FC = () => {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       transition={{ duration: 0.3 }}
-                      className="pt-4 border-t border-white/10 space-y-4"
+                      className="pt-4 border-t border-[#D5DDE8] space-y-4"
                     >
-                      <span className="font-mono-code text-xs text-[#C5FF45] block font-semibold uppercase">
+                      <span className="font-mono-code text-xs text-[#0145F2] block font-semibold uppercase">
                         // KEY RESPONSIBILITIES &amp; DELIVERABLES
                       </span>
                       <ul className="space-y-2.5">
                         {item.responsibilities.map((resp, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F3EF]">
-                            <CheckCircle2 className="w-4 h-4 text-[#C5FF45] shrink-0 mt-0.5" />
+                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#171B24]">
+                            <CheckCircle2 className="w-4 h-4 text-[#0145F2] shrink-0 mt-0.5" />
                             <span>{resp}</span>
                           </li>
                         ))}
@@ -212,7 +212,7 @@ export const ExperienceSection: React.FC = () => {
                         {item.skills.map((skill, i) => (
                           <span
                             key={i}
-                            className="px-2.5 py-1 rounded-md bg-[#202020] border border-white/10 font-mono-code text-[11px] text-[#8E8E93]"
+                            className="px-2.5 py-1 rounded-md bg-[#EDF1F5] border border-[#D5DDE8] font-mono-code text-[11px] text-[#171B24]"
                           >
                             {skill}
                           </span>
