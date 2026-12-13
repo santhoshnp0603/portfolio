@@ -8,6 +8,7 @@ import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ToolsSection } from './components/ToolsSection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { DesignGallerySection } from './components/DesignGallerySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
@@ -29,7 +30,7 @@ export function App() {
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.80,
+      wheelMultiplier: 0.45,
       touchMultiplier: 1.8,
     });
     lenisRef.current = lenis;
@@ -135,6 +136,9 @@ export function App() {
 
                 {/* SECTION 05: EXPERIENCE */}
                 <ExperienceSection />
+
+                {/* DESIGN GALLERY SHOWCASE */}
+                <DesignGallerySection />
 
                 {/* SECTION 06: CONTACT */}
                 <ContactSection onOpenResume={() => setIsResumeOpen(true)} />

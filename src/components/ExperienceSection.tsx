@@ -108,9 +108,9 @@ export const ExperienceSection: React.FC = () => {
           <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] uppercase">
             MY JOURNEY SO FAR
           </h2>
-          <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-xl mt-3">
+          {/* <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-xl mt-3">
             A chronological timeline of roles, milestones, and high-impact design leadership.
-          </p>
+          </p> */}
         </div>
 
         {/* Modern Vertical Timeline */}

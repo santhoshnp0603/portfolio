@@ -57,7 +57,7 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
               loading="eager"
             />
           ) : (
-            renderMobileScreen(project)
+            <MobileScreenPreview project={project} />
           )}
 
           {/* Subtle Hover Inspect Overlay */}
@@ -83,7 +83,7 @@ export const MobileMockup: React.FC<MobileMockupProps> = ({ project, onClick }) 
 /**
  * Tailored native mobile UI layout rendered inside the smartphone screen.
  */
-function renderMobileScreen(project: ProjectDetail) {
+export const MobileScreenPreview: React.FC<{ project: ProjectDetail }> = ({ project }) => {
   const shortTitle = project.title.split('—')[0].trim().toUpperCase();
   const accent = project.accentColor || '#C5FF45';
   const metric0 = project.impactMetrics[0];
@@ -246,4 +246,4 @@ function renderMobileScreen(project: ProjectDetail) {
       </div>
     </div>
   );
-}
+};

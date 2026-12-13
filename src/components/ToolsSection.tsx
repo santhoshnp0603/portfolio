@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { soundFx } from '../utils/sound';
 
@@ -12,16 +12,6 @@ interface Tool {
 }
 
 export const ToolsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [selectedTool, setSelectedTool] = useState<Tool | null>(null);
-
-  const categories = [
-    { id: 'all', label: 'All Tools (10)' },
-    { id: 'ui', label: '1. UI/UX & Product Design' },
-    { id: 'visual', label: '2. Visual & Graphic Design' },
-    { id: 'motion', label: '3. Motion & Interaction' },
-    { id: 'dev', label: '4. Development & Prototyping' },
-  ];
 
   const tools: Tool[] = [
     // 1. UI/UX & Product Design
@@ -113,11 +103,6 @@ export const ToolsSection: React.FC = () => {
     },
   ];
 
-  const filteredTools =
-    activeCategory === 'all'
-      ? tools
-      : tools.filter((t) => t.category === activeCategory);
-
   const renderToolIcon = (icon: string, _color: string) => {
     switch (icon) {
       case 'figma':
@@ -195,7 +180,7 @@ export const ToolsSection: React.FC = () => {
     >
       <div className="site-container">
         {/* Section Header */}
-        <div className="mb-8">
+        <div className="mb-12">
           <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B] mb-4">
             <span className="text-[#0145F2] font-bold">04 //</span>
             <span>PROFICIENCY &amp; WORKFLOW</span>
@@ -203,36 +188,14 @@ export const ToolsSection: React.FC = () => {
           <h2 className="font-condensed font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-[#0145F2] uppercase">
             MY CREATIVE TOOLKIT
           </h2>
-          <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-2xl mt-3">
+          {/* <p className="font-sans-main text-base sm:text-lg text-[#64748B] max-w-2xl mt-3">
             The tools I use to transform ideas into meaningful experiences.
-          </p>
-        </div>
-
-        {/* Category Tabs: Positioned directly under the title in a horizontal row */}
-        <div className="mb-10 overflow-x-auto pb-2">
-          <div className="inline-flex items-center gap-2 p-1.5 bg-white rounded-2xl border border-[#D5DDE8] shadow-xs">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => {
-                  soundFx.playHover();
-                  setActiveCategory(cat.id);
-                }}
-                className={`px-4 py-2 rounded-xl text-xs font-mono-code whitespace-nowrap transition-all cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-[#0145F2] text-white font-bold shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0145F2] hover:bg-[#0145F2]/5'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          </p> */}
         </div>
 
         {/* Tools Modern Interactive Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredTools.map((tool, idx) => (
+          {tools.map((tool, idx) => (
             <motion.div
               key={tool.name}
               initial={{ opacity: 0, y: 20 }}
@@ -241,11 +204,9 @@ export const ToolsSection: React.FC = () => {
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               onMouseEnter={() => {
                 soundFx.playHover();
-                setSelectedTool(tool);
               }}
               onClick={() => {
                 soundFx.playClick();
-                setSelectedTool(tool);
               }}
               className="p-5 rounded-2xl bg-white border border-[#D5DDE8] hover:border-[#0145F2] transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:shadow-md"
             >
@@ -272,23 +233,23 @@ export const ToolsSection: React.FC = () => {
         </div>
 
         {/* Bottom Interactive Workflow Strip */}
-        <div className="mt-12 p-6 rounded-2xl bg-white border border-[#D5DDE8] flex flex-col md:flex-row items-center justify-between gap-6 font-mono-code text-xs text-[#64748B]">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0145F2] animate-pulse-subtle" />
-            <span className="text-[#171B24] font-bold">
-              {selectedTool
-                ? `ACTIVE INSPECTION: ${selectedTool.name.toUpperCase()}`
-                : 'ZERO CODE-DESIGN HANDOFF FRICTION'}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 text-[11px]">
-            <span>FIGMA TO REACT TOKENS</span>
-            <span className="text-[#0145F2] font-bold">→</span>
-            <span>GSAP MOTION CURVES</span>
-            <span className="text-[#0145F2] font-bold">→</span>
-            <span>PRODUCTION COMPONENT TESTS</span>
-          </div>
-        </div>
+          {/*<div className="mt-12 p-6 rounded-2xl bg-white border border-[#D5DDE8] flex flex-col md:flex-row items-center justify-between gap-6 font-mono-code text-xs text-[#64748B]">
+            <div className="flex items-center gap-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0145F2] animate-pulse-subtle" />
+              <span className="text-[#171B24] font-bold">
+                {selectedTool
+                  ? `ACTIVE INSPECTION: ${selectedTool.name.toUpperCase()}`
+                  : 'ZERO CODE-DESIGN HANDOFF FRICTION'}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-[11px]">
+              <span>FIGMA TO REACT TOKENS</span>
+              <span className="text-[#0145F2] font-bold">→</span>
+              <span>GSAP MOTION CURVES</span>
+              <span className="text-[#0145F2] font-bold">→</span>
+              <span>PRODUCTION COMPONENT TESTS</span>
+            </div>
+          </div>*/}
       </div>
     </section>
   );
