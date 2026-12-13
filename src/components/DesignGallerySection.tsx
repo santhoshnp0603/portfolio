@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { allProjects } from '../data/projectsData';
 import type { ProjectDetail } from '../data/projectsData';
@@ -23,7 +23,6 @@ interface GalleryRowProps {
   items: GalleryShowcaseItem[];
   direction: 'left' | 'right';
   speedSeconds: number;
-  prefersReducedMotion: boolean;
   onSelectProject: (slug: string) => void;
 }
 
@@ -31,49 +30,12 @@ const GalleryMarqueeRow: React.FC<GalleryRowProps> = ({
   items,
   direction,
   speedSeconds,
-  prefersReducedMotion,
   onSelectProject,
 }) => {
-  const [isPaused, setIsPaused] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const touchStartRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    const touch = e.touches[0];
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY, active: true };
-    setIsPaused(true);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!touchStartRef.current.active) return;
-    const touch = e.touches[0];
-    const dx = touch.clientX - touchStartRef.current.x;
-    const dy = touch.clientY - touchStartRef.current.y;
-
-    // Only scrub horizontally when gesture is clearly horizontal
-    if (Math.abs(dx) > Math.abs(dy)) {
-      const clamped = Math.max(-180, Math.min(180, dx));
-      setDragOffset(clamped);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    touchStartRef.current.active = false;
-    setDragOffset(0);
-    setIsPaused(false);
-  };
-
   const trackClass = direction === 'left' ? 'marquee-track-left' : 'marquee-track-right';
 
   const renderTrackItems = (prefix: string, ariaHidden?: boolean) => (
-    <div
-      className="flex items-center gap-6 sm:gap-10 lg:gap-12 pr-6 sm:pr-10 lg:pr-12"
-      aria-hidden={ariaHidden}
-    >
+    <div className="flex items-center gap-0 m-0 p-0 shrink-0" aria-hidden={ariaHidden}>
       {items.map((item) => {
         const realSrc = isRealImageSrc(item.imageSrc) ? item.imageSrc : undefined;
 
@@ -84,7 +46,7 @@ const GalleryMarqueeRow: React.FC<GalleryRowProps> = ({
             onClick={() => onSelectProject(item.project.slug)}
             tabIndex={ariaHidden ? -1 : 0}
             aria-label={`Open ${item.project.title}`}
-            className={`relative h-[216px] sm:h-[288px] lg:h-[360px] shrink-0 overflow-hidden rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-pointer transition-transform duration-500 hover:scale-[1.02] focus:outline-none ${
+            className={`relative block m-0 p-0 border-0 rounded-none shadow-none h-[216px] sm:h-[288px] lg:h-[360px] shrink-0 overflow-hidden cursor-pointer focus:outline-none ${
               realSrc
                 ? 'w-auto'
                 : item.orientation === 'mobile'
@@ -96,7 +58,7 @@ const GalleryMarqueeRow: React.FC<GalleryRowProps> = ({
               <img
                 src={realSrc}
                 alt={item.project.title}
-                className="h-full w-auto max-w-none object-contain block"
+                className="h-full w-auto max-w-none object-contain block m-0 p-0"
                 loading="lazy"
                 draggable={false}
               />
@@ -116,30 +78,18 @@ const GalleryMarqueeRow: React.FC<GalleryRowProps> = ({
   );
 
   return (
-    <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchEnd}
-      className={`relative w-full touch-pan-y ${
-        prefersReducedMotion ? 'overflow-x-auto px-5 sm:px-10 md:px-[80px]' : 'overflow-hidden'
-      }`}
-    >
+    <div className="relative w-full overflow-hidden m-0 p-0">
       <div
-        className="transition-transform duration-200 ease-out"
-        style={{ transform: dragOffset !== 0 ? `translate3d(${dragOffset}px, 0, 0)` : undefined }}
+        className={`${trackClass} m-0 p-0`}
+        style={
+          {
+            '--marquee-speed': `${speedSeconds}s`,
+            animationPlayState: 'running',
+          } as React.CSSProperties
+        }
       >
-        <div
-          className={`${prefersReducedMotion ? 'flex w-max' : trackClass} ${
-            isPaused ? 'is-paused' : ''
-          }`}
-          style={{ '--marquee-speed': `${speedSeconds}s` } as React.CSSProperties}
-        >
-          {renderTrackItems('set1')}
-          {!prefersReducedMotion && renderTrackItems('set2', true)}
-        </div>
+        {renderTrackItems('set1')}
+        {renderTrackItems('set2', true)}
       </div>
     </div>
   );
@@ -147,26 +97,12 @@ const GalleryMarqueeRow: React.FC<GalleryRowProps> = ({
 
 export const DesignGallerySection: React.FC = () => {
   const navigate = useNavigate();
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
 
   const handleSelectProject = (slug: string) => {
     soundFx.playClick();
     navigate(`/projects/${slug}`);
   };
 
-  // Pull existing projects cleanly without generating random assets
   const byId = (id: string) => allProjects.find((p) => p.id === id) || allProjects[0];
 
   const chronos = byId('chronos-ai');
@@ -176,7 +112,7 @@ export const DesignGallerySection: React.FC = () => {
   const solstice = byId('solstice-atelier');
   const vaultx = byId('vaultx-neobank');
 
-  // Row 1: Left → Right (Websites & Mobile App screens in original proportions)
+  // Row 1: Left → Right continuous edge-to-edge strip
   const row1Items: GalleryShowcaseItem[] = [
     { key: 'r1-chronos', project: chronos, orientation: 'web', mockupKind: 'saas', imageSrc: chronos.webScreenshot },
     { key: 'r1-kognita', project: kognita, orientation: 'mobile', mockupKind: 'edtech', imageSrc: kognita.mobileScreenshot },
@@ -186,7 +122,7 @@ export const DesignGallerySection: React.FC = () => {
     { key: 'r1-tokens', project: chronos, orientation: 'web', mockupKind: 'tokens' },
   ];
 
-  // Row 2: Right → Left (Different speed, alternating web & mobile proportions)
+  // Row 2: Right → Left continuous edge-to-edge strip (distinct speed)
   const row2Items: GalleryShowcaseItem[] = [
     { key: 'r2-solstice', project: solstice, orientation: 'web', mockupKind: 'luxury', imageSrc: solstice.webScreenshot },
     { key: 'r2-vaultx', project: vaultx, orientation: 'mobile', mockupKind: 'fintech', imageSrc: vaultx.mobileScreenshot },
@@ -199,10 +135,10 @@ export const DesignGallerySection: React.FC = () => {
   return (
     <section
       id="design-gallery"
-      className="relative py-24 lg:py-32 bg-[#0145F2] text-white overflow-hidden"
+      className="relative py-20 lg:py-28 bg-[#0145F2] text-white overflow-hidden"
     >
       {/* Clean Editorial Section Heading */}
-      <div className="site-container mb-12 sm:mb-16">
+      <div className="site-container mb-12 sm:mb-14">
         <div className="flex items-center gap-3 font-mono-code text-xs text-white/80 mb-3">
           <span className="font-bold text-white">SHOWCASE //</span>
           <span>DESIGN GALLERY</span>
@@ -212,23 +148,21 @@ export const DesignGallerySection: React.FC = () => {
         </h2>
       </div>
 
-      {/* Two Infinite Horizontal Image-Scrolling Rows */}
-      <div className="flex flex-col gap-8 sm:gap-12 lg:gap-14 w-full overflow-hidden">
-        {/* Row 1: Left → Right */}
+      {/* Two Edge-to-Edge Infinite Horizontal Scrolling Rows on Electric Blue Canvas */}
+      <div className="flex flex-col gap-1.5 sm:gap-2 w-full overflow-hidden">
+        {/* Row 1: Automatically moves Left → Right */}
         <GalleryMarqueeRow
           items={row1Items}
           direction="right"
-          speedSeconds={44}
-          prefersReducedMotion={prefersReducedMotion}
+          speedSeconds={28}
           onSelectProject={handleSelectProject}
         />
 
-        {/* Row 2: Right → Left (Different Speed) */}
+        {/* Row 2: Automatically moves Right → Left */}
         <GalleryMarqueeRow
           items={row2Items}
           direction="left"
-          speedSeconds={58}
-          prefersReducedMotion={prefersReducedMotion}
+          speedSeconds={34}
           onSelectProject={handleSelectProject}
         />
       </div>
